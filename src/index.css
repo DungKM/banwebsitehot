@@ -1,1 +1,155 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Tông xanh đen huyền bí */
+  --color-ink-950: #03050c;
+  --color-ink-900: #070b18;
+  --color-ink-800: #0c1328;
+  --color-ink-700: #131c38;
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-aurora: aurora 20s ease-in-out infinite alternate;
+  --animate-aurora-slow: aurora 28s ease-in-out infinite alternate-reverse;
+  --animate-shine: shine 6s linear infinite;
+  --animate-scan: scan 4s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-spin-slower: spin 30s linear infinite reverse;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes aurora {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(6%, 8%, 0) scale(1.15); }
+    100% { transform: translate3d(-6%, -4%, 0) scale(0.95); }
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  /* Chỉ animate transform/opacity (không gây layout) */
+  @keyframes scan {
+    0%, 100% { transform: translateY(-100%); opacity: 0; }
+    10%, 90% { opacity: 1; }
+    50% { transform: translateY(100%); }
+  }
+}
+
+html {
+  /* Cuộn mượt do Lenis đảm nhiệm, không dùng scroll-behavior: smooth để tránh xung đột */
+  scroll-padding-top: 90px;
+  background: var(--color-ink-950);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink-950);
+}
+
+/* Thanh cuộn */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink-950); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0891b2, #4f46e5);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink-950);
+}
+
+/* Chữ gradient chuyển động */
+.text-shine {
+  background: linear-gradient(90deg, #67e8f9, #818cf8, #38bdf8, #a5b4fc, #67e8f9);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+
+/* Lưới nền mờ */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+}
+
+/* Hạt nhiễu */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+
+/* Ánh sáng theo chuột trên card */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 50%),
+    rgba(56, 189, 248, 0.13),
+    transparent 45%
+  );
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Viền phát sáng xoay vòng */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0%,
+    transparent 55%,
+    #22d3ee 70%,
+    #6366f1 82%,
+    transparent 95%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-angle 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes rotate-angle {
+  to { --angle: 360deg; }
+}
+
+/* Vệt sáng lướt qua nút */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transition: transform 0.8s ease;
+}
+.btn-shine:hover::after { transform: translateX(120%) skewX(-20deg); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

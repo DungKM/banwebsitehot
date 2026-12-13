@@ -1,64 +1,105 @@
 import { motion } from 'motion/react';
-import { MessageCircle, Facebook, Mail, Phone } from 'lucide-react';
+import { Mail, Phone, Send } from 'lucide-react';
+import Magnetic from './ui/Magnetic';
+import { TelegramIcon, ZaloIcon } from './ui/BrandIcons';
+import { contact } from '../data/contact';
+import { useLang } from '../i18n/LanguageContext';
+
+const content = {
+  vi: {
+    eyebrow: 'Liên hệ',
+    title: ['Sẵn sàng bắt đầu ', 'dự án?'],
+    desc: 'Hãy liên hệ với tôi để được tư vấn miễn phí và nhận báo giá chi tiết cho website của bạn. Tôi luôn sẵn sàng hỗ trợ!',
+    zalo: 'Chat qua Zalo',
+    telegram: 'Nhắn tin Telegram',
+  },
+  en: {
+    eyebrow: 'Contact',
+    title: ['Ready to start your ', 'project?'],
+    desc: "Reach out for a free consultation and a detailed quote for your website. I'm always happy to help!",
+    zalo: 'Chat on Zalo',
+    telegram: 'Message on Telegram',
+  },
+};
+
+const infoItems = [
+  { href: `tel:${contact.phone}`, icon: Phone, text: contact.phoneDisplay, external: false },
+  { href: `mailto:${contact.email}`, icon: Mail, text: contact.email, external: false },
+  { href: contact.telegramUrl, icon: Send, text: `@${contact.telegram}`, external: true },
+];
 
 export default function Contact() {
+  const { lang } = useLang();
+  const t = content[lang];
+
   return (
-    <section id="contact" className="py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          className="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-8 md:p-12 text-center text-white shadow-2xl shadow-blue-200 relative overflow-hidden"
+    <section id="contact" className="relative py-28">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 40, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="glow-border relative rounded-3xl"
         >
-          {/* Decorative circles */}
-          <motion.div 
-            animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
-            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-64 h-64 bg-white/10 rounded-full blur-2xl"
-          ></motion.div>
-          <motion.div 
-            animate={{ scale: [1, 1.5, 1], rotate: [0, -90, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/3 w-64 h-64 bg-indigo-500/20 rounded-full blur-2xl"
-          ></motion.div>
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 px-6 py-14 text-center md:px-14">
+            {/* Trang trí: vòng quỹ đạo + quầng sáng */}
+            <div className="animate-spin-slow pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-400/10" />
+            <div className="animate-spin-slower pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-indigo-400/[0.07]" />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 bg-[radial-gradient(closest-side,rgba(6,182,212,0.22),transparent)]" />
+            <div className="pointer-events-none absolute -bottom-24 -left-20 h-96 w-96 bg-[radial-gradient(closest-side,rgba(79,70,229,0.28),transparent)]" />
 
-          <div className="relative z-10">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Sẵn sàng bắt đầu dự án?</h2>
-            <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto">
-              Hãy liên hệ với tôi để được tư vấn miễn phí và nhận báo giá chi tiết cho website của bạn. Tôi luôn sẵn sàng hỗ trợ!
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a 
-                href="https://zalo.me/0355797746"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-xl font-bold text-lg transition-colors shadow-lg"
-              >
-                <MessageCircle size={24} />
-                Chat qua Zalo
-              </a>
-              <a 
-                href="https://www.facebook.com/DUNGHA2300/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-blue-800/50 hover:bg-blue-800/80 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors backdrop-blur-sm"
-              >
-                <Facebook size={24} />
-                Nhắn tin Facebook
-              </a>
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-blue-500/50 flex flex-col sm:flex-row items-center justify-center gap-6 text-blue-100">
-              <div className="flex items-center gap-2">
-                <Phone size={18} />
-                <span>0355.797.746</span>
+            <div className="relative z-10">
+              <div className="mb-5 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/80">
+                <span className="h-px w-8 bg-gradient-to-r from-transparent to-cyan-400" />
+                {t.eyebrow}
+                <span className="h-px w-8 bg-gradient-to-l from-transparent to-cyan-400" />
               </div>
-              <div className="hidden sm:block w-1 h-1 bg-blue-400 rounded-full"></div>
-              <div className="flex items-center gap-2">
-                <Mail size={18} />
-                <span>hoanganhdung13122000@gmail.com</span>
+              <h2 className="mb-4 text-3xl font-bold text-white md:text-5xl">
+                {t.title[0]}
+                <span className="text-shine">{t.title[1]}</span>
+              </h2>
+              <p className="mx-auto mb-10 max-w-2xl text-lg text-slate-400">{t.desc}</p>
+
+              <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <Magnetic className="w-full sm:w-auto">
+                  <a
+                    href={contact.zaloUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-shine flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-8 py-4 text-lg font-bold text-white shadow-[0_0_40px_-10px_rgba(56,189,248,0.9)] sm:w-auto"
+                  >
+                    <ZaloIcon size={28} className="text-white" />
+                    {t.zalo}
+                  </a>
+                </Magnetic>
+                <Magnetic className="w-full sm:w-auto">
+                  <a
+                    href={contact.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-8 py-4 text-lg font-bold text-white transition-colors hover:border-cyan-400/40 hover:bg-white/[0.08] sm:w-auto"
+                  >
+                    <TelegramIcon size={22} className="text-[#36b3ee]" />
+                    {t.telegram}
+                  </a>
+                </Magnetic>
+              </div>
+
+              <div className="mt-12 flex flex-col flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-white/10 pt-8 text-slate-400 sm:flex-row">
+                {infoItems.map(({ href, icon: Icon, text, external }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="group flex items-center gap-2 break-all transition-colors hover:text-cyan-200"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-cyan-300 transition-shadow group-hover:shadow-[0_0_18px_-4px_rgba(56,189,248,0.8)]">
+                      <Icon size={16} />
+                    </span>
+                    {text}
+                  </a>
+                ))}
               </div>
             </div>
           </div>

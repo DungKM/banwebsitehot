@@ -1,27 +1,40 @@
-import { Code2 } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import Logo from './ui/Logo';
+import { useLang } from '../i18n/LanguageContext';
+
+const content = {
+  vi: { tagline: 'Thiết kế và Lập trình Website chuyên nghiệp.', links: ['Dịch vụ', 'Kỹ năng', 'Dự án', 'Liên hệ'], top: 'Lên đầu trang' },
+  en: { tagline: 'Professional Web Design & Development.', links: ['Services', 'Skills', 'Projects', 'Contact'], top: 'Back to top' },
+};
 
 export default function Footer() {
+  const { lang } = useLang();
+  const t = content[lang];
   const currentYear = new Date().getFullYear();
-  
+
   return (
-    <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2">
-            <div className="bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-1.5 rounded-lg">
-              <Code2 size={20} />
-            </div>
-            <span className="font-bold text-lg text-white">DevWeb<span className="text-blue-500">.</span></span>
-          </div>
-          
-          <p className="text-sm text-center md:text-left">
-            &copy; {currentYear} DevWeb. Thiết kế và Lập trình Website chuyên nghiệp.
+    <footer className="relative z-10 border-t border-white/5 bg-ink-950 py-12 text-slate-500">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <Logo animate={false} />
+
+          <p className="text-center text-sm md:text-left">
+            &copy; {currentYear} Bernard Dev. {t.tagline}
           </p>
-          
-          <div className="flex gap-6 text-sm">
-            <a href="#services" className="hover:text-white transition-colors">Dịch vụ</a>
-            <a href="#projects" className="hover:text-white transition-colors">Dự án</a>
-            <a href="#contact" className="hover:text-white transition-colors">Liên hệ</a>
+
+          <div className="flex items-center gap-6 text-sm">
+            <a href="#services" className="transition-colors hover:text-cyan-300">{t.links[0]}</a>
+            <a href="#skills" className="transition-colors hover:text-cyan-300">{t.links[1]}</a>
+            <a href="#projects" className="transition-colors hover:text-cyan-300">{t.links[2]}</a>
+            <a href="#contact" className="transition-colors hover:text-cyan-300">{t.links[3]}</a>
+            <a
+              href="#"
+              aria-label={t.top}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-300 transition-all hover:-translate-y-1 hover:border-cyan-400/40 hover:text-cyan-300 hover:shadow-[0_0_18px_-4px_rgba(56,189,248,0.8)]"
+            >
+              <ArrowUp size={16} />
+            </a>
           </div>
         </div>
       </div>

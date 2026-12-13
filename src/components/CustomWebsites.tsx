@@ -1,88 +1,146 @@
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
+import Tilt from './ui/Tilt';
+import { useLang } from '../i18n/LanguageContext';
+
+const content = {
+  vi: {
+    imageAlt: 'Lập trình website theo yêu cầu',
+    commit: 'Cam kết',
+    commitValue: 'Theo đúng yêu cầu',
+    eyebrow: 'May đo riêng',
+    title: ['Website may đo riêng', 'cho từng nhu cầu'],
+    desc: 'Dù bạn là một cửa hàng nhỏ cần trang bán hàng, một doanh nghiệp cần website giới thiệu công ty, hay một sinh viên đang cần hoàn thiện đồ án tốt nghiệp — tôi đều có thể hỗ trợ bạn xây dựng một website hoàn chỉnh từ A đến Z.',
+    features: [
+      'Tư vấn ý tưởng và luồng nghiệp vụ',
+      'Thiết kế giao diện (UI/UX) độc quyền',
+      'Lập trình tính năng theo yêu cầu đặc thù',
+      'Tối ưu SEO và tốc độ tải trang',
+      'Tích hợp thanh toán, API bên thứ ba',
+      'Deploy lên Hosting/VPS/Cloud server',
+    ],
+    types: ['Website Doanh nghiệp', 'Website Bán hàng', 'Landing Page', 'Đồ án Sinh viên'],
+  },
+  en: {
+    imageAlt: 'Custom website development',
+    commit: 'Guaranteed',
+    commitValue: 'Built to your spec',
+    eyebrow: 'Tailor-made',
+    title: ['Tailor-made websites', 'for every need'],
+    desc: "Whether you're a small shop needing an online store, a company needing a corporate website, or a student finishing a graduation project — I can help you build a complete website from A to Z.",
+    features: [
+      'Idea & business-flow consulting',
+      'Unique UI/UX design',
+      'Custom features for specific needs',
+      'SEO & page-speed optimization',
+      'Payment & third-party API integration',
+      'Deploy to Hosting / VPS / Cloud',
+    ],
+    types: ['Business websites', 'Online stores', 'Landing pages', 'Student projects'],
+  },
+};
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function CustomWebsites() {
-  const features = [
-    "Tư vấn ý tưởng và luồng nghiệp vụ",
-    "Thiết kế giao diện (UI/UX) độc quyền",
-    "Lập trình tính năng theo yêu cầu đặc thù",
-    "Tối ưu SEO và tốc độ tải trang",
-    "Tích hợp thanh toán, API bên thứ ba",
-    "Deploy lên Hosting/VPS/Cloud server"
-  ];
+  const { lang } = useLang();
+  const t = content[lang];
 
   return (
-    <section className="py-24 bg-blue-50/50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
+    <section className="relative overflow-hidden py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center gap-16 lg:flex-row">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:w-1/2"
+            transition={{ duration: 0.8, ease }}
+            className="w-full lg:w-1/2"
           >
-            <motion.div 
-              animate={{ y: [-10, 10, -10] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
-            >
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 to-indigo-500 rounded-3xl transform rotate-3 scale-105 opacity-20"></div>
-              <img 
-                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Coding custom website" 
-                className="relative rounded-3xl shadow-2xl object-cover aspect-[4/3]"
-                referrerPolicy="no-referrer"
-              />
-              
-              {/* Floating badge */}
-              <motion.div 
-                animate={{ y: [0, -15, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 hidden sm:block"
+            <Tilt max={5} className="relative">
+              {/* Vòng quỹ đạo trang trí */}
+              <div className="animate-spin-slow pointer-events-none absolute -inset-10 rounded-full border border-dashed border-cyan-400/10" />
+              <div className="absolute -inset-4 bg-[radial-gradient(closest-side,rgba(56,189,248,0.25),rgba(79,70,229,0.15)_55%,transparent)]" />
+
+              <div className="glow-border relative rounded-3xl">
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+                    alt={t.imageAlt}
+                    className="aspect-[4/3] w-full object-cover saturate-[0.8]"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-ink-950/80 via-blue-950/40 to-cyan-500/10 mix-blend-multiply" />
+                  <div className="animate-scan pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(103,232,249,0.15)_50%,transparent_60%)]" />
+                </div>
+              </div>
+
+              <motion.div
+                animate={{ y: [0, -14, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                className="absolute -bottom-6 -right-2 hidden rounded-2xl border border-white/10 bg-ink-800/90 p-5 shadow-2xl sm:block md:-right-6"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-xl">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-sm font-bold text-emerald-300 shadow-[0_0_20px_-4px_rgba(52,211,153,0.7)]">
                     100%
                   </div>
                   <div>
-                    <p className="text-sm text-slate-500 font-medium">Cam kết</p>
-                    <p className="font-bold text-slate-900">Theo đúng yêu cầu</p>
+                    <p className="text-sm font-medium text-slate-400">{t.commit}</p>
+                    <p className="font-bold text-white">{t.commitValue}</p>
                   </div>
                 </div>
               </motion.div>
-            </motion.div>
+            </Tilt>
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:w-1/2"
+            transition={{ duration: 0.8, ease }}
+            className="w-full lg:w-1/2"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
-              Website may đo riêng <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">cho từng nhu cầu</span>
-            </h2>
-            <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-              Dù bạn là một cửa hàng nhỏ cần trang bán hàng, một doanh nghiệp cần website giới thiệu công ty, hay một sinh viên đang cần hoàn thiện đồ án tốt nghiệp. Tôi đều có thể hỗ trợ bạn xây dựng một website hoàn chỉnh từ A đến Z.
-            </p>
-
-            <div className="grid sm:grid-cols-2 gap-4 mb-10">
-              {features.map((feature, idx) => (
-                <div key={idx} className="flex items-start gap-3">
-                  <div className="mt-1 bg-blue-100 p-1 rounded-full text-blue-600">
-                    <Check size={14} strokeWidth={3} />
-                  </div>
-                  <span className="text-slate-700 font-medium">{feature}</span>
-                </div>
-              ))}
+            <div className="mb-5 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/80">
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-cyan-400" />
+              {t.eyebrow}
             </div>
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-white md:text-5xl">
+              {t.title[0]} <br />
+              <span className="text-shine">{t.title[1]}</span>
+            </h2>
+            <p className="mb-8 text-lg leading-relaxed text-slate-400">{t.desc}</p>
 
-            <div className="flex flex-wrap gap-4">
-              <span className="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold text-slate-600 shadow-sm">Website Doanh nghiệp</span>
-              <span className="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold text-slate-600 shadow-sm">Website Bán hàng</span>
-              <span className="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold text-slate-600 shadow-sm">Landing Page</span>
-              <span className="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-semibold text-slate-600 shadow-sm">Đồ án Sinh viên</span>
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              variants={{ show: { transition: { staggerChildren: 0.08 } } }}
+              className="mb-10 grid gap-4 sm:grid-cols-2"
+            >
+              {t.features.map((feature, i) => (
+                <motion.div
+                  key={i}
+                  variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                  className="flex items-start gap-3"
+                >
+                  <div className="mt-0.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 p-1 text-cyan-300">
+                    <Check size={13} strokeWidth={3} />
+                  </div>
+                  <span className="font-medium text-slate-300">{feature}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <div className="flex flex-wrap gap-3">
+              {t.types.map((type, i) => (
+                <span
+                  key={i}
+                  className="cursor-default rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:text-cyan-200 hover:shadow-[0_0_20px_-6px_rgba(56,189,248,0.7)]"
+                >
+                  {type}
+                </span>
+              ))}
             </div>
           </motion.div>
         </div>

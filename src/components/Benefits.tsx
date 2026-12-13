@@ -1,105 +1,123 @@
 import { motion } from 'motion/react';
-import { MonitorSmartphone, Code2, HeartHandshake, PackageCheck, Clock, Rocket } from 'lucide-react';
+import { MonitorSmartphone, Code2, HeartHandshake, PackageCheck, Clock, Rocket, ArrowRight } from 'lucide-react';
+import SpotlightCard from './ui/SpotlightCard';
+import Magnetic from './ui/Magnetic';
+import { useLang } from '../i18n/LanguageContext';
 
-const benefits = [
-  {
-    icon: <MonitorSmartphone size={24} />,
-    title: 'Giao diện đẹp, chuẩn responsive',
-    desc: 'Hiển thị hoàn hảo trên mọi thiết bị từ điện thoại đến màn hình lớn.'
+const icons = [MonitorSmartphone, Code2, HeartHandshake, PackageCheck, Clock, Rocket];
+
+const content = {
+  vi: {
+    eyebrow: 'Vì sao chọn tôi',
+    title: ['Tại sao bạn nên chọn ', 'dịch vụ của tôi?'],
+    desc: 'Tôi không chỉ viết code — tôi mang đến giải pháp tối ưu nhất cho nhu cầu của bạn với sự tận tâm và chuyên nghiệp.',
+    cta: 'Trao đổi ngay',
+    benefits: [
+      { title: 'Giao diện đẹp, chuẩn responsive', desc: 'Hiển thị hoàn hảo trên mọi thiết bị từ điện thoại đến màn hình lớn.' },
+      { title: 'Code sạch, dễ nâng cấp', desc: 'Cấu trúc code rõ ràng, tuân thủ best practices, dễ dàng bảo trì sau này.' },
+      { title: 'Hỗ trợ tận tình', desc: 'Luôn lắng nghe và giải đáp mọi thắc mắc của khách hàng trong suốt quá trình làm việc.' },
+      { title: 'Bàn giao đầy đủ', desc: 'Giao toàn bộ source code, database và tài sản liên quan khi hoàn thành.' },
+      { title: 'Đúng tiến độ (Deadline)', desc: 'Cam kết hoàn thành dự án nhanh chóng, đúng thời hạn đã thỏa thuận.' },
+      { title: 'Hỗ trợ deploy & HDSD', desc: 'Đưa website lên mạng và hướng dẫn bạn cách quản trị chi tiết.' },
+    ],
   },
-  {
-    icon: <Code2 size={24} />,
-    title: 'Code sạch, dễ nâng cấp',
-    desc: 'Cấu trúc code rõ ràng, tuân thủ best practices, dễ dàng bảo trì sau này.'
+  en: {
+    eyebrow: 'Why me',
+    title: ['Why choose ', 'my services?'],
+    desc: "I don't just write code — I deliver the best solution for your needs, with care and professionalism.",
+    cta: "Let's talk",
+    benefits: [
+      { title: 'Beautiful, responsive UI', desc: 'Looks great on every device, from phones to large screens.' },
+      { title: 'Clean, scalable code', desc: 'Well-structured code following best practices — easy to maintain later.' },
+      { title: 'Dedicated support', desc: 'I listen and answer every question throughout the whole project.' },
+      { title: 'Complete handover', desc: 'You receive all source code, the database and related assets on completion.' },
+      { title: 'On-time delivery', desc: 'Committed to finishing fast and meeting the agreed deadline.' },
+      { title: 'Deployment & user guide', desc: 'I take your website live and show you exactly how to manage it.' },
+    ],
   },
-  {
-    icon: <HeartHandshake size={24} />,
-    title: 'Hỗ trợ tận tình',
-    desc: 'Luôn lắng nghe và giải đáp mọi thắc mắc của khách hàng trong suốt quá trình làm việc.'
-  },
-  {
-    icon: <PackageCheck size={24} />,
-    title: 'Bàn giao đầy đủ',
-    desc: 'Giao toàn bộ source code, database và tài sản liên quan khi hoàn thành.'
-  },
-  {
-    icon: <Clock size={24} />,
-    title: 'Đúng tiến độ (Deadline)',
-    desc: 'Cam kết hoàn thành dự án nhanh chóng, đúng thời hạn đã thỏa thuận.'
-  },
-  {
-    icon: <Rocket size={24} />,
-    title: 'Hỗ trợ deploy & HDSD',
-    desc: 'Đưa website lên mạng và hướng dẫn bạn cách quản trị chi tiết.'
-  }
-];
+};
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Benefits() {
-  return (
-    <section className="py-24 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-50 via-white to-slate-50 text-slate-900 overflow-hidden relative">
-      <motion.div 
-        animate={{ y: [0, -30, 0], scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" 
-      />
-      <motion.div 
-        animate={{ y: [0, 30, 0], scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/3 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" 
-      />
+  const { lang } = useLang();
+  const t = content[lang];
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-3 gap-12 items-center">
-          <div className="lg:col-span-1">
-            <motion.h2 
+  return (
+    <section className="relative py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-12 lg:grid-cols-3">
+          <div className="lg:sticky lg:top-32">
+            <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold mb-6 leading-tight text-slate-900"
+              transition={{ duration: 0.6, ease }}
+              className="mb-5 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/80"
             >
-              Tại sao bạn nên chọn <span className="text-blue-400">dịch vụ của tôi?</span>
+              <span className="h-px w-8 bg-gradient-to-r from-transparent to-cyan-400" />
+              {t.eyebrow}
+            </motion.div>
+            <motion.h2
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease }}
+              className="mb-6 text-3xl font-bold leading-tight text-white md:text-4xl"
+            >
+              {t.title[0]}
+              <span className="text-shine">{t.title[1]}</span>
             </motion.h2>
-            <motion.p 
+            <motion.p
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-slate-600 text-lg mb-8"
+              transition={{ duration: 0.6, delay: 0.1, ease }}
+              className="mb-8 text-lg leading-relaxed text-slate-400"
             >
-              Tôi không chỉ viết code, tôi mang đến giải pháp tối ưu nhất cho nhu cầu của bạn với sự tận tâm và chuyên nghiệp.
+              {t.desc}
             </motion.p>
-            <motion.a 
+            <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              href="#contact" 
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white px-6 py-3 rounded-xl font-medium transition-all shadow-lg shadow-blue-500/25"
+              transition={{ duration: 0.6, delay: 0.2, ease }}
             >
-              Trao đổi ngay
-            </motion.a>
+              <Magnetic className="inline-block">
+                <a
+                  href="#contact"
+                  className="btn-shine group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-6 py-3 font-semibold text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.8)]"
+                >
+                  {t.cta}
+                  <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                </a>
+              </Magnetic>
+            </motion.div>
           </div>
 
-          <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
-            {benefits.map((benefit, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-300 transition-all cursor-default"
-              >
-                <div className="text-blue-600 mb-4">
-                  {benefit.icon}
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{benefit.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  {benefit.desc}
-                </p>
-              </motion.div>
-            ))}
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-2">
+            {t.benefits.map((benefit, index) => {
+              const Icon = icons[index];
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30, rotateX: -15 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  whileHover={{ y: -6 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ duration: 0.6, delay: index * 0.08, ease }}
+                  style={{ transformPerspective: 800 }}
+                >
+                  <SpotlightCard className="h-full p-6">
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-all duration-500 group-hover:scale-110 group-hover:bg-cyan-400/15 group-hover:shadow-[0_0_25px_-5px_rgba(34,211,238,0.7)]">
+                      <Icon size={22} />
+                    </div>
+                    <h3 className="mb-2 text-lg font-bold text-white">{benefit.title}</h3>
+                    <p className="text-sm leading-relaxed text-slate-400">{benefit.desc}</p>
+                  </SpotlightCard>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
