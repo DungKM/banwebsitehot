@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { Mail, Phone, Send } from 'lucide-react';
 import Magnetic from './ui/Magnetic';
-import { TelegramIcon, ZaloIcon } from './ui/BrandIcons';
+import { LinkedInIcon, TelegramIcon, ZaloIcon } from './ui/BrandIcons';
 import { contact } from '../data/contact';
 import { useLang } from '../i18n/LanguageContext';
 
@@ -26,6 +26,7 @@ const infoItems = [
   { href: `tel:${contact.phone}`, icon: Phone, text: contact.phoneDisplay, external: false },
   { href: `mailto:${contact.email}`, icon: Mail, text: contact.email, external: false },
   { href: contact.telegramUrl, icon: Send, text: `@${contact.telegram}`, external: true },
+  { href: contact.linkedinUrl, icon: LinkedInIcon, text: 'LinkedIn', external: true },
 ];
 
 export default function Contact() {
@@ -86,7 +87,7 @@ export default function Contact() {
                 </Magnetic>
               </div>
 
-              <div className="mt-12 flex flex-col flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-white/10 pt-8 text-slate-400 sm:flex-row">
+              <div className="mx-auto mt-12 grid w-fit justify-items-center gap-x-12 gap-y-4 border-t border-white/10 pt-8 text-slate-400 sm:grid-cols-2 sm:justify-items-start">
                 {infoItems.map(({ href, icon: Icon, text, external }) => (
                   <a
                     key={href}

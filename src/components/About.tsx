@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, Code2, Layers, ShieldCheck } from 'lucide-react';
 import Tilt from './ui/Tilt';
 import Magnetic from './ui/Magnetic';
-import { TelegramIcon } from './ui/BrandIcons';
+import { LinkedInIcon, TelegramIcon } from './ui/BrandIcons';
 import { contact } from '../data/contact';
 import { useLang } from '../i18n/LanguageContext';
 
@@ -209,6 +209,17 @@ export default function About() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-7 py-3.5 font-semibold text-slate-200 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.06] sm:w-auto"
                 >
                   <TelegramIcon size={18} className="text-[#36b3ee]" />@{contact.telegram}
+                </a>
+              </Magnetic>
+              <Magnetic className="w-full sm:w-auto">
+                <a
+                  href={contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-7 py-3.5 font-semibold text-slate-200 transition-colors hover:border-[#0A66C2]/60 hover:bg-white/[0.06] sm:w-auto"
+                >
+                  <LinkedInIcon size={17} className="text-[#4a9be8]" />
+                  LinkedIn
                 </a>
               </Magnetic>
             </motion.div>

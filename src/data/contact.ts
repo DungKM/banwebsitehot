@@ -6,4 +6,5 @@ export const contact = {
   telegram: 'dungha0612',
   zaloUrl: 'https://zalo.me/0399646714',
   telegramUrl: 'https://t.me/dungha0612',
+  linkedinUrl: 'https://www.linkedin.com/in/bernard-hoang/',
 };

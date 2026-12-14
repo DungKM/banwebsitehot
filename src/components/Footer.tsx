@@ -1,4 +1,6 @@
 import { ArrowUp } from 'lucide-react';
+import { LinkedInIcon } from './ui/BrandIcons';
+import { contact } from '../data/contact';
 import Logo from './ui/Logo';
 import { useLang } from '../i18n/LanguageContext';
 
@@ -28,6 +30,15 @@ export default function Footer() {
             <a href="#skills" className="transition-colors hover:text-cyan-300">{t.links[1]}</a>
             <a href="#projects" className="transition-colors hover:text-cyan-300">{t.links[2]}</a>
             <a href="#contact" className="transition-colors hover:text-cyan-300">{t.links[3]}</a>
+            <a
+              href={contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-300 transition-all hover:-translate-y-1 hover:border-[#0A66C2]/60 hover:text-[#4a9be8] hover:shadow-[0_0_18px_-4px_rgba(10,102,194,0.9)]"
+            >
+              <LinkedInIcon size={15} />
+            </a>
             <a
               href="#"
               aria-label={t.top}
