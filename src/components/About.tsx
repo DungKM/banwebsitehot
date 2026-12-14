@@ -75,26 +75,26 @@ export default function About() {
             </div>
 
             <Tilt max={6}>
-              <div className="glow-border relative rounded-[2rem]">
-                <div className="relative overflow-hidden rounded-[2rem] bg-ink-800">
+              <div className="glow-border relative rounded-full p-2">
+                <div className="relative aspect-square overflow-hidden rounded-full bg-ink-800 shadow-[0_0_60px_-15px_rgba(56,189,248,0.6)] ring-1 ring-white/10">
+                  {/* Ảnh gốc là hình tròn trên nền trắng: phóng nhẹ để giấu viền trắng */}
                   <img
                     src="/about/bernard.jpg"
                     alt="Bernard - Full-stack Web Developer"
-                    className="aspect-[4/5] w-full object-cover object-[50%_25%]"
+                    className="h-full w-full scale-[1.04] object-cover"
                     loading="lazy"
                   />
-                  {/* Hòa ảnh vào tông xanh đen của trang: tối dần ở viền, giữ sáng khuôn mặt */}
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,transparent_40%,rgba(7,11,24,0.6))]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/10 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-indigo-600/20 mix-blend-overlay" />
-
-                  <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-2xl font-bold text-white">Bernard</p>
-                    <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-300/90">Full-stack Web Developer</p>
-                  </div>
+                  {/* Hòa ảnh vào tông xanh đen: tối nhẹ ở viền, giữ sáng khuôn mặt */}
+                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_40%,transparent_55%,rgba(7,11,24,0.45))]" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-indigo-600/15 mix-blend-overlay" />
                 </div>
               </div>
             </Tilt>
+
+            <div className="relative mt-6 text-center">
+              <p className="text-2xl font-bold text-white">Bernard</p>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-300/90">Full-stack Web Developer</p>
+            </div>
 
             {/* Nhãn nổi */}
             <motion.div
