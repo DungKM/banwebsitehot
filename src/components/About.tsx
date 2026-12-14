@@ -80,7 +80,7 @@ export default function About() {
                   {/* Ảnh gốc là hình tròn trên nền trắng: phóng nhẹ để giấu viền trắng */}
                   <img
                     src="/about/bernard.jpg"
-                    alt="Bernard - Full-stack Web Developer"
+                    alt="Hoang Anh Dung (Bernard) - Full-stack Web Developer"
                     className="h-full w-full scale-[1.04] object-cover"
                     loading="lazy"
                   />
@@ -92,7 +92,9 @@ export default function About() {
             </Tilt>
 
             <div className="relative mt-6 text-center">
-              <p className="text-2xl font-bold text-white">Bernard</p>
+              <p className="text-2xl font-bold text-white">
+                Hoang Anh Dung <span className="text-shine">(Bernard)</span>
+              </p>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan-300/90">Full-stack Web Developer</p>
             </div>
 
@@ -138,7 +140,7 @@ export default function About() {
               transition={{ duration: 0.7, ease }}
               className="mb-6 text-3xl font-bold leading-tight text-white md:text-5xl"
             >
-              {t.hello} <span className="text-shine">Bernard</span>
+              {t.hello} Hoang Anh Dung <span className="text-shine">(Bernard)</span>
             </motion.h2>
 
             <motion.div
