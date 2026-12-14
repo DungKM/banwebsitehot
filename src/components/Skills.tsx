@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import SpotlightCard from './ui/SpotlightCard';
+import SkillCursors from './ui/SkillCursors';
 import { levelLabel, skillCategories } from '../data/skills';
 import { pick, useLang } from '../i18n/LanguageContext';
 
@@ -47,6 +48,8 @@ export default function Skills() {
           }
           desc={t.desc}
         />
+
+        <SkillCursors />
 
         {/* Tabs */}
         <motion.div

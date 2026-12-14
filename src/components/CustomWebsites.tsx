@@ -10,7 +10,7 @@ const content = {
     commitValue: 'Theo đúng yêu cầu',
     eyebrow: 'May đo riêng',
     title: ['Website may đo riêng', 'cho từng nhu cầu'],
-    desc: 'Dù bạn là một cửa hàng nhỏ cần trang bán hàng, một doanh nghiệp cần website giới thiệu công ty, hay một sinh viên đang cần hoàn thiện đồ án tốt nghiệp — tôi đều có thể hỗ trợ bạn xây dựng một website hoàn chỉnh từ A đến Z.',
+    desc: 'Dù bạn là một cửa hàng nhỏ cần trang bán hàng, một doanh nghiệp cần website giới thiệu công ty, hay một đơn vị cần hệ thống quản trị riêng — tôi đều có thể hỗ trợ bạn xây dựng một website hoàn chỉnh từ A đến Z.',
     features: [
       'Tư vấn ý tưởng và luồng nghiệp vụ',
       'Thiết kế giao diện (UI/UX) độc quyền',
@@ -19,7 +19,7 @@ const content = {
       'Tích hợp thanh toán, API bên thứ ba',
       'Deploy lên Hosting/VPS/Cloud server',
     ],
-    types: ['Website Doanh nghiệp', 'Website Bán hàng', 'Landing Page', 'Đồ án Sinh viên'],
+    types: ['Website Doanh nghiệp', 'Website Bán hàng', 'Landing Page', 'Hệ thống quản trị'],
   },
   en: {
     imageAlt: 'Custom website development',
@@ -27,7 +27,7 @@ const content = {
     commitValue: 'Built to your spec',
     eyebrow: 'Tailor-made',
     title: ['Tailor-made websites', 'for every need'],
-    desc: "Whether you're a small shop needing an online store, a company needing a corporate website, or a student finishing a graduation project — I can help you build a complete website from A to Z.",
+    desc: "Whether you're a small shop needing an online store, a company needing a corporate website, or a team needing its own admin system — I can help you build a complete website from A to Z.",
     features: [
       'Idea & business-flow consulting',
       'Unique UI/UX design',
@@ -36,7 +36,7 @@ const content = {
       'Payment & third-party API integration',
       'Deploy to Hosting / VPS / Cloud',
     ],
-    types: ['Business websites', 'Online stores', 'Landing pages', 'Student projects'],
+    types: ['Business websites', 'Online stores', 'Landing pages', 'Admin systems'],
   },
 };
 

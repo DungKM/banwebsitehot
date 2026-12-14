@@ -13,6 +13,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { Background, CursorGlow, ScrollProgress } from './components/ui/Effects';
 import SmoothScroll from './components/ui/SmoothScroll';
+import PageBuilder from './components/ui/PageBuilder';
 import FloatingContact from './components/FloatingContact';
 import { LanguageProvider } from './i18n/LanguageContext';
 
@@ -40,6 +41,7 @@ export default function App() {
         </main>
         <Footer />
         <FloatingContact />
+        <PageBuilder />
       </div>
     </MotionConfig>
     </LanguageProvider>

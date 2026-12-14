@@ -16,7 +16,7 @@ const content = {
     p1: [
       'Tôi là ',
       'Full-stack Web Developer',
-      ', chuyên thiết kế và lập trình website theo yêu cầu cho doanh nghiệp, cửa hàng và các bạn sinh viên. Tôi đã tham gia xây dựng những nền tảng thực tế như ',
+      ', chuyên thiết kế và lập trình website theo yêu cầu cho doanh nghiệp và cửa hàng. Tôi đã tham gia xây dựng những nền tảng thực tế như ',
       ' và hệ thống y tế số ',
       '.',
     ],
@@ -35,7 +35,7 @@ const content = {
     p1: [
       "I'm a ",
       'Full-stack Web Developer',
-      ' building custom websites for businesses, shops and students. I have helped build real-world platforms such as ',
+      ' building custom websites for businesses and shops. I have helped build real-world platforms such as ',
       ' and the digital health system ',
       '.',
     ],

@@ -317,7 +317,7 @@ export const skillCategories: SkillCategory[] = [
     abilities: [
       { vi: 'Phân tích yêu cầu, vẽ sơ đồ luồng nghiệp vụ', en: 'Requirements analysis and business-flow diagrams' },
       { vi: 'Phác thảo giao diện (wireframe) trước khi lập trình', en: 'Wireframing before development' },
-      { vi: 'Viết báo cáo đồ án, tài liệu kỹ thuật chi tiết', en: 'Project reports and detailed technical docs' },
+      { vi: 'Viết báo cáo, tài liệu kỹ thuật chi tiết', en: 'Project reports and detailed technical docs' },
       { vi: 'Hướng dẫn sử dụng và đào tạo quản trị website', en: 'User guides and admin training' },
     ],
     skills: [
@@ -325,11 +325,11 @@ export const skillCategories: SkillCategory[] = [
         name: { vi: 'Viết báo cáo & tài liệu', en: 'Reports & documentation' },
         level: 90,
         desc: {
-          vi: 'Báo cáo đồ án, tài liệu mô tả hệ thống, hướng dẫn sử dụng.',
+          vi: 'Báo cáo kỹ thuật, tài liệu mô tả hệ thống, hướng dẫn sử dụng.',
           en: 'Project reports, system documentation and user guides.',
         },
         points: [
-          { vi: 'Báo cáo đồ án', en: 'Project reports' },
+          { vi: 'Báo cáo kỹ thuật', en: 'Technical reports' },
           { vi: 'Tài liệu API', en: 'API docs' },
           { vi: 'Hướng dẫn sử dụng', en: 'User guides' },
         ],

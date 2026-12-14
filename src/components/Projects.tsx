@@ -54,7 +54,7 @@ const content = {
   vi: {
     eyebrow: 'Dự án',
     title: ['Dự án ', 'tiêu biểu'],
-    desc: 'Một số dự án website tôi đã thực hiện cho khách hàng và sinh viên.',
+    desc: 'Một số dự án website tôi đã thực hiện cho khách hàng.',
     imageAlt: 'Giao diện trang chủ',
     view: 'Xem Website',
     more: 'Và nhiều dự án khác. Liên hệ để xem thêm',
@@ -62,7 +62,7 @@ const content = {
   en: {
     eyebrow: 'Projects',
     title: ['Featured ', 'projects'],
-    desc: "A selection of websites I've built for clients and students.",
+    desc: "A selection of websites I've built for clients.",
     imageAlt: 'Homepage of',
     view: 'Visit website',
     more: 'And many more. Get in touch to see them',

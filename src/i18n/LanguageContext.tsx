@@ -13,12 +13,12 @@ const meta: Record<Lang, { title: string; description: string }> = {
   vi: {
     title: 'Bernard Dev — Thiết kế & Lập trình Website',
     description:
-      'Dịch vụ thiết kế & lập trình website trọn gói: website doanh nghiệp, bán hàng, landing page, đồ án sinh viên. Bàn giao source code, hỗ trợ deploy.',
+      'Dịch vụ thiết kế & lập trình website trọn gói: website doanh nghiệp, bán hàng, landing page, hệ thống quản trị. Bàn giao source code, hỗ trợ deploy.',
   },
   en: {
     title: 'Bernard Dev — Web Design & Development',
     description:
-      'End-to-end web design & development: business websites, online stores, landing pages and student projects. Full source code handover and deployment support.',
+      'End-to-end web design & development: business websites, online stores, landing pages and admin systems. Full source code handover and deployment support.',
   },
 };
 

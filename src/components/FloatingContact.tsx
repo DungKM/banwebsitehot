@@ -29,7 +29,7 @@ const buttons = [
 export default function FloatingContact() {
   const { lang } = useLang();
   return (
-    <div className="fixed bottom-5 right-4 z-40 flex flex-col gap-3.5 sm:bottom-7 sm:right-6">
+    <div data-build-group className="fixed bottom-5 right-4 z-40 flex flex-col gap-3.5 sm:bottom-7 sm:right-6">
       {buttons.map(({ href, Icon, bg, ring, glow }, i) => {
         const label = labels[lang][i];
         return (

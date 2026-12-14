@@ -13,8 +13,8 @@ const content = {
   vi: {
     badge: 'Sẵn sàng nhận dự án mới',
     lead: 'Biến ý tưởng thành',
-    words: ['Website chuyên nghiệp', 'Cửa hàng online', 'Landing page', 'Đồ án tốt nghiệp'],
-    desc: 'Thiết kế & lập trình website trọn gói theo yêu cầu — từ website doanh nghiệp, cửa hàng đến đồ án sinh viên. Hỗ trợ deploy, bàn giao đầy đủ source code và tài liệu.',
+    words: ['Website chuyên nghiệp', 'Cửa hàng online', 'Landing page', 'Hệ thống quản trị'],
+    desc: 'Thiết kế & lập trình website trọn gói theo yêu cầu — từ website doanh nghiệp, cửa hàng online đến hệ thống quản trị. Hỗ trợ deploy, bàn giao đầy đủ source code và tài liệu.',
     primary: 'Liên hệ ngay',
     secondary: 'Xem kỹ năng',
     checks: ['Bàn giao Source Code', 'Hỗ trợ Deploy', 'Tài liệu & Báo cáo'],
@@ -24,8 +24,8 @@ const content = {
   en: {
     badge: 'Available for new projects',
     lead: 'Turning ideas into',
-    words: ['Professional websites', 'Online stores', 'Landing pages', 'Graduation projects'],
-    desc: 'End-to-end web design & development tailored to you — from business websites and online stores to student projects. Deployment support, full source code and documentation included.',
+    words: ['Professional websites', 'Online stores', 'Landing pages', 'Admin systems'],
+    desc: 'End-to-end web design & development tailored to you — from business websites and online stores to admin systems. Deployment support, full source code and documentation included.',
     primary: 'Get in touch',
     secondary: 'View skills',
     checks: ['Full source code', 'Deployment support', 'Docs & reports'],

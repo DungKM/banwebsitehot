@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Layout, Code, Server, GraduationCap, FileText, Wrench, ArrowUpRight } from 'lucide-react';
+import { Layout, Code, Server, ShoppingCart, FileText, Wrench, ArrowUpRight } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import SpotlightCard from './ui/SpotlightCard';
 import { useLang } from '../i18n/LanguageContext';
@@ -8,7 +8,7 @@ const items = [
   { icon: Layout, accent: 'from-cyan-400 to-blue-500' },
   { icon: Code, accent: 'from-blue-500 to-indigo-500' },
   { icon: Server, accent: 'from-indigo-500 to-violet-500' },
-  { icon: GraduationCap, accent: 'from-teal-400 to-cyan-500' },
+  { icon: ShoppingCart, accent: 'from-teal-400 to-cyan-500' },
   { icon: FileText, accent: 'from-sky-400 to-blue-600' },
   { icon: Wrench, accent: 'from-violet-500 to-indigo-600' },
 ];
@@ -32,12 +32,12 @@ const content = {
         description: 'Đưa website lên môi trường internet (hosting, VPS, cloud) và cấu hình tên miền hoàn chỉnh.',
       },
       {
-        title: 'Nhận làm đồ án website',
-        description: 'Hỗ trợ sinh viên làm đồ án môn học, đồ án tốt nghiệp với source code sạch, dễ hiểu và đúng yêu cầu.',
+        title: 'Website bán hàng online',
+        description: 'Cửa hàng online đầy đủ giỏ hàng, thanh toán, quản lý đơn — chủ shop dễ dàng tự quản trị.',
       },
       {
         title: 'Hỗ trợ viết báo cáo / tài liệu',
-        description: 'Viết tài liệu mô tả hệ thống, hướng dẫn sử dụng, báo cáo đồ án chi tiết và chuyên nghiệp.',
+        description: 'Viết tài liệu mô tả hệ thống, hướng dẫn sử dụng và báo cáo kỹ thuật chi tiết, chuyên nghiệp.',
       },
       {
         title: 'Bảo trì & Nâng cấp',
@@ -63,12 +63,12 @@ const content = {
         description: 'Getting your website live (hosting, VPS, cloud) with a fully configured domain.',
       },
       {
-        title: 'Student web projects',
-        description: 'Help with coursework and graduation projects — clean, easy-to-understand code that meets every requirement.',
+        title: 'Online stores',
+        description: 'Complete online shops with cart, checkout and order management — easy for owners to run themselves.',
       },
       {
         title: 'Reports & documentation',
-        description: 'System documentation, user guides and detailed, professional project reports.',
+        description: 'System documentation, user guides and detailed, professional technical reports.',
       },
       {
         title: 'Maintenance & upgrades',
