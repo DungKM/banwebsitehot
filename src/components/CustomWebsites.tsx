@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
-import Tilt from './ui/Tilt';
 import { useLang } from '../i18n/LanguageContext';
 
 const content = {
@@ -47,7 +46,7 @@ export default function CustomWebsites() {
   const t = content[lang];
 
   return (
-    <section className="relative overflow-hidden py-28">
+    <section className="relative border-y border-slate-200 bg-slate-50 overflow-hidden py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-16 lg:flex-row">
           <motion.div
@@ -57,41 +56,34 @@ export default function CustomWebsites() {
             transition={{ duration: 0.8, ease }}
             className="w-full lg:w-1/2"
           >
-            <Tilt max={5} className="relative">
-              {/* Vòng quỹ đạo trang trí */}
-              <div className="animate-spin-slow pointer-events-none absolute -inset-10 rounded-full border border-dashed border-cyan-400/10" />
-              <div className="absolute -inset-4 bg-[radial-gradient(closest-side,rgba(56,189,248,0.25),rgba(79,70,229,0.15)_55%,transparent)]" />
+            <div className="relative">
 
-              <div className="glow-border relative rounded-3xl">
-                <div className="relative overflow-hidden rounded-3xl">
+              <div className="relative rounded-2xl">
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200">
                   <img
                     src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
                     alt={t.imageAlt}
-                    className="aspect-[4/3] w-full object-cover saturate-[0.8]"
+                    className="aspect-[4/3] w-full object-cover"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-tr from-ink-950/80 via-blue-950/40 to-cyan-500/10 mix-blend-multiply" />
-                  <div className="animate-scan pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(103,232,249,0.15)_50%,transparent_60%)]" />
                 </div>
               </div>
 
-              <motion.div
-                animate={{ y: [0, -14, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                className="absolute -bottom-6 -right-2 hidden rounded-2xl border border-white/10 bg-ink-800/90 p-5 shadow-2xl sm:block md:-right-6"
+              <div
+                className="absolute -bottom-6 -right-2 hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-md sm:block md:-right-6"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-sm font-bold text-emerald-300 shadow-[0_0_20px_-4px_rgba(52,211,153,0.7)]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-sm font-bold text-emerald-600">
                     100%
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-slate-400">{t.commit}</p>
-                    <p className="font-bold text-white">{t.commitValue}</p>
+                    <p className="text-sm font-medium text-slate-600">{t.commit}</p>
+                    <p className="font-bold text-slate-900">{t.commitValue}</p>
                   </div>
                 </div>
-              </motion.div>
-            </Tilt>
+              </div>
+            </div>
           </motion.div>
 
           <motion.div
@@ -101,15 +93,14 @@ export default function CustomWebsites() {
             transition={{ duration: 0.8, ease }}
             className="w-full lg:w-1/2"
           >
-            <div className="mb-5 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/80">
-              <span className="h-px w-8 bg-gradient-to-r from-transparent to-cyan-400" />
+            <div className="mb-5 text-sm font-semibold text-brand-600">
               {t.eyebrow}
             </div>
-            <h2 className="mb-6 text-3xl font-bold leading-tight text-white md:text-5xl">
+            <h2 className="mb-6 text-3xl font-bold leading-tight text-slate-900 md:text-5xl">
               {t.title[0]} <br />
-              <span className="text-shine">{t.title[1]}</span>
+              <span className="text-brand-600">{t.title[1]}</span>
             </h2>
-            <p className="mb-8 text-lg leading-relaxed text-slate-400">{t.desc}</p>
+            <p className="mb-8 text-lg leading-relaxed text-slate-600">{t.desc}</p>
 
             <motion.div
               initial="hidden"
@@ -124,10 +115,10 @@ export default function CustomWebsites() {
                   variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
                   className="flex items-start gap-3"
                 >
-                  <div className="mt-0.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 p-1 text-cyan-300">
+                  <div className="mt-0.5 rounded-full border border-brand-200 bg-brand-50 p-1 text-brand-600">
                     <Check size={13} strokeWidth={3} />
                   </div>
-                  <span className="font-medium text-slate-300">{feature}</span>
+                  <span className="font-medium text-slate-700">{feature}</span>
                 </motion.div>
               ))}
             </motion.div>
@@ -136,7 +127,7 @@ export default function CustomWebsites() {
               {t.types.map((type, i) => (
                 <span
                   key={i}
-                  className="cursor-default rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:text-cyan-200 hover:shadow-[0_0_20px_-6px_rgba(56,189,248,0.7)]"
+                  className="cursor-default rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-all duration-300 hover:border-brand-200 hover:text-brand-600"
                 >
                   {type}
                 </span>

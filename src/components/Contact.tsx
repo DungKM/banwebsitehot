@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { Mail, Phone, Send } from 'lucide-react';
-import Magnetic from './ui/Magnetic';
 import { LinkedInIcon, TelegramIcon, ZaloIcon } from './ui/BrandIcons';
 import { contact } from '../data/contact';
 import { useLang } from '../i18n/LanguageContext';
@@ -34,68 +33,60 @@ export default function Contact() {
   const t = content[lang];
 
   return (
-    <section id="contact" className="relative py-28">
+    <section id="contact" className="relative py-20 md:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="glow-border relative rounded-3xl"
+          className="relative"
         >
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 px-6 py-14 text-center md:px-14">
-            {/* Trang trí: vòng quỹ đạo + quầng sáng */}
-            <div className="animate-spin-slow pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-400/10" />
-            <div className="animate-spin-slower pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-indigo-400/[0.07]" />
-            <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 bg-[radial-gradient(closest-side,rgba(6,182,212,0.22),transparent)]" />
-            <div className="pointer-events-none absolute -bottom-24 -left-20 h-96 w-96 bg-[radial-gradient(closest-side,rgba(79,70,229,0.28),transparent)]" />
-
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm px-6 py-14 text-center md:px-14">
             <div className="relative z-10">
-              <div className="mb-5 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/80">
-                <span className="h-px w-8 bg-gradient-to-r from-transparent to-cyan-400" />
+              <div className="mb-5 text-sm font-semibold text-brand-600">
                 {t.eyebrow}
-                <span className="h-px w-8 bg-gradient-to-l from-transparent to-cyan-400" />
               </div>
-              <h2 className="mb-4 text-3xl font-bold text-white md:text-5xl">
+              <h2 className="mb-4 text-3xl font-bold text-slate-900 md:text-5xl">
                 {t.title[0]}
-                <span className="text-shine">{t.title[1]}</span>
+                <span className="text-brand-600">{t.title[1]}</span>
               </h2>
-              <p className="mx-auto mb-10 max-w-2xl text-lg text-slate-400">{t.desc}</p>
+              <p className="mx-auto mb-10 max-w-2xl text-lg text-slate-600">{t.desc}</p>
 
               <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <Magnetic className="w-full sm:w-auto">
+                <div className="w-full sm:w-auto">
                   <a
                     href={contact.zaloUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-shine flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-8 py-4 text-lg font-bold text-white shadow-[0_0_40px_-10px_rgba(56,189,248,0.9)] sm:w-auto"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-8 py-4 text-lg font-bold text-white sm:w-auto"
                   >
                     <ZaloIcon size={28} className="text-white" />
                     {t.zalo}
                   </a>
-                </Magnetic>
-                <Magnetic className="w-full sm:w-auto">
+                </div>
+                <div className="w-full sm:w-auto">
                   <a
                     href={contact.telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-8 py-4 text-lg font-bold text-white transition-colors hover:border-cyan-400/40 hover:bg-white/[0.08] sm:w-auto"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-8 py-4 text-lg font-bold text-slate-900 transition-colors hover:border-brand-200 hover:bg-slate-50 sm:w-auto"
                   >
-                    <TelegramIcon size={22} className="text-[#36b3ee]" />
+                    <TelegramIcon size={22} className="text-[#229ED9]" />
                     {t.telegram}
                   </a>
-                </Magnetic>
+                </div>
               </div>
 
-              <div className="mx-auto mt-12 grid w-fit justify-items-center gap-x-12 gap-y-4 border-t border-white/10 pt-8 text-slate-400 sm:grid-cols-2 sm:justify-items-start">
+              <div className="mx-auto mt-12 grid w-fit justify-items-center gap-x-12 gap-y-4 border-t border-slate-200 pt-8 text-slate-600 sm:grid-cols-2 sm:justify-items-start">
                 {infoItems.map(({ href, icon: Icon, text, external }) => (
                   <a
                     key={href}
                     href={href}
                     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="group flex items-center gap-2 break-all transition-colors hover:text-cyan-200"
+                    className="group flex items-center gap-2 break-all transition-colors hover:text-brand-600"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-cyan-300 transition-shadow group-hover:shadow-[0_0_18px_-4px_rgba(56,189,248,0.8)]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-brand-600 transition-colors">
                       <Icon size={16} />
                     </span>
                     {text}

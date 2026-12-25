@@ -107,14 +107,14 @@ export default function Logo({ animate = true }: { animate?: boolean }) {
   const { lang } = useLang();
   return (
     <a href="#" className="group flex items-center gap-2.5" aria-label={lang === 'vi' ? 'Bernard Dev - về đầu trang' : 'Bernard Dev - back to top'}>
-      <span className="relative drop-shadow-[0_0_14px_rgba(56,189,248,0.45)] transition-[filter] duration-500 group-hover:drop-shadow-[0_0_20px_rgba(56,189,248,0.8)]">
+      <span className="relative">
         <LogoMark size={40} animate={animate} />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="text-xl font-extrabold tracking-tight text-white">
-          Bernard<span className="text-shine ml-1.5">Dev</span>
+        <span className="text-xl font-extrabold tracking-tight text-slate-900">
+          Bernard<span className="ml-1.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">Dev</span>
         </span>
-        <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.32em] text-slate-500 transition-colors group-hover:text-cyan-300/80">
+        <span className="mt-1 text-xs text-slate-500 transition-colors group-hover:text-blue-600">
           Web Developer
         </span>
       </span>

@@ -4,6 +4,7 @@ import { MessageSquare, Lightbulb, Code2, MonitorPlay, Rocket, Headphones } from
 import SectionHeading from './ui/SectionHeading';
 import SpotlightCard from './ui/SpotlightCard';
 import { useLang } from '../i18n/LanguageContext';
+import { tone } from './ui/tones';
 
 const icons = [MessageSquare, Lightbulb, Code2, MonitorPlay, Rocket, Headphones];
 
@@ -48,14 +49,14 @@ export default function Workflow() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
 
   return (
-    <section id="workflow" className="relative overflow-hidden py-28">
+    <section id="workflow" className="relative overflow-hidden py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.eyebrow}
           title={
             <>
               {t.title[0]}
-              <span className="text-shine">{t.title[1]}</span>
+              <span className="text-brand-600">{t.title[1]}</span>
             </>
           }
           desc={t.desc}
@@ -63,10 +64,10 @@ export default function Workflow() {
 
         <div ref={ref} className="relative mx-auto max-w-5xl">
           {/* Trục thời gian: nền + phần sáng chạy theo cuộn */}
-          <div className="absolute bottom-0 left-6 top-0 w-px -translate-x-1/2 bg-white/10 md:left-1/2" />
+          <div className="absolute bottom-0 left-6 top-0 w-px -translate-x-1/2 bg-slate-200 md:left-1/2" />
           <motion.div
             style={{ scaleY }}
-            className="absolute bottom-0 left-6 top-0 w-[2px] origin-top -translate-x-1/2 bg-gradient-to-b from-cyan-400 via-blue-500 to-indigo-500 shadow-[0_0_14px_rgba(56,189,248,0.9)] md:left-1/2"
+            className="absolute bottom-0 left-6 top-0 w-[2px] origin-top -translate-x-1/2 bg-brand-600 md:left-1/2"
           />
 
           <div className="space-y-10 md:space-y-14">
@@ -78,15 +79,11 @@ export default function Workflow() {
                   key={index}
                   className={`relative flex md:items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                 >
-                  <motion.div
-                    initial={{ scale: 0, rotate: -90 }}
-                    whileInView={{ scale: 1, rotate: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                    className="absolute left-6 top-0 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-cyan-400/40 bg-ink-900 text-cyan-300 shadow-[0_0_28px_-4px_rgba(56,189,248,0.8)] md:left-1/2 md:top-1/2 md:-translate-y-1/2"
+                  <div
+                    className={`absolute left-6 top-0 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full ring-4 ring-white ${tone(index).soft} md:left-1/2 md:top-1/2 md:-translate-y-1/2`}
                   >
                     <Icon size={20} />
-                  </motion.div>
+                  </div>
 
                   <motion.div
                     initial={{ opacity: 0, x: isLeft ? -50 : 50 }}
@@ -96,11 +93,11 @@ export default function Workflow() {
                     className={`ml-16 w-full md:ml-0 md:w-1/2 ${isLeft ? 'md:pr-16 md:text-right' : 'md:pl-16'}`}
                   >
                     <SpotlightCard className="p-6">
-                      <span className="mb-2 block font-mono text-xs uppercase tracking-[0.25em] text-cyan-300/70">
+                      <span className="mb-2 block text-sm font-medium text-brand-600">
                         {t.step} {String(index + 1).padStart(2, '0')}
                       </span>
-                      <h3 className="mb-2 text-lg font-bold text-white">{step.title}</h3>
-                      <p className="text-sm leading-relaxed text-slate-400">{step.desc}</p>
+                      <h3 className="mb-2 text-lg font-bold text-slate-900">{step.title}</h3>
+                      <p className="text-sm leading-relaxed text-slate-600">{step.desc}</p>
                     </SpotlightCard>
                   </motion.div>
                 </div>

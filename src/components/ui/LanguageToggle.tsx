@@ -15,7 +15,7 @@ export default function LanguageToggle({ className = '' }: { className?: string 
     <div
       role="radiogroup"
       aria-label={lang === 'vi' ? 'Chọn ngôn ngữ' : 'Choose language'}
-      className={`relative flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-1 ${className}`}
+      className={`relative flex items-center gap-0.5 rounded-full border border-slate-200 bg-white p-1 ${className}`}
     >
       <Languages size={14} className="mx-1.5 hidden text-slate-500 sm:block" aria-hidden="true" />
       {options.map((opt) => {
@@ -27,14 +27,14 @@ export default function LanguageToggle({ className = '' }: { className?: string 
             aria-checked={active}
             aria-label={opt.aria}
             onClick={() => setLang(opt.value)}
-            className={`relative rounded-full px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
-              active ? 'text-white' : 'text-slate-500 hover:text-slate-200'
+            className={`relative rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+              active ? 'text-white' : 'text-slate-500 hover:text-slate-800'
             }`}
           >
             {active && (
               <motion.span
                 layoutId="lang-pill"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 shadow-[0_0_14px_-3px_rgba(56,189,248,0.8)]"
+                className="absolute inset-0 rounded-full bg-brand-600 hover:bg-brand-700"
                 transition={{ type: 'spring', stiffness: 420, damping: 32 }}
               />
             )}

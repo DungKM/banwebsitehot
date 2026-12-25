@@ -3,16 +3,17 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import Logo from './ui/Logo';
 import LanguageToggle from './ui/LanguageToggle';
+import { LightString } from '../season/SeasonDecor';
 import { useLang } from '../i18n/LanguageContext';
 
 const content = {
   vi: {
     links: [
-      { name: 'Về tôi', href: '#about' },
       { name: 'Dịch vụ', href: '#services' },
+      { name: 'Quy trình', href: '#workflow' },
       { name: 'Kỹ năng', href: '#skills' },
       { name: 'Dự án', href: '#projects' },
-      { name: 'Quy trình', href: '#workflow' },
+      { name: 'Về tôi', href: '#about' },
       { name: 'Liên hệ', href: '#contact' },
     ],
     cta: 'Nhận tư vấn',
@@ -22,11 +23,11 @@ const content = {
   },
   en: {
     links: [
-      { name: 'About', href: '#about' },
       { name: 'Services', href: '#services' },
+      { name: 'Process', href: '#workflow' },
       { name: 'Skills', href: '#skills' },
       { name: 'Projects', href: '#projects' },
-      { name: 'Process', href: '#workflow' },
+      { name: 'About', href: '#about' },
       { name: 'Contact', href: '#contact' },
     ],
     cta: 'Get a quote',
@@ -72,16 +73,11 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ${isScrolled ? 'py-3' : 'py-5'}`}
+      className={`fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white transition-shadow ${isScrolled ? 'shadow-sm' : ''} py-3`}
     >
+      <LightString />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className={`flex items-center justify-between gap-3 rounded-2xl border px-3 py-2 transition-all duration-500 sm:px-4 ${
-            isScrolled
-              ? 'border-white/10 bg-ink-900/70 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.9)] backdrop-blur-xl'
-              : 'border-transparent'
-          }`}
-        >
+        <div className="flex items-center justify-between gap-3">
           <Logo />
 
           <nav className="hidden items-center gap-0.5 lg:flex">
@@ -90,13 +86,13 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`relative rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-4 ${
-                  active === link.href ? 'text-white' : 'text-slate-400 hover:text-white'
+                  active === link.href ? 'text-brand-600' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {active === link.href && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.06]"
+                    className="absolute inset-0 rounded-full bg-brand-50"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -109,12 +105,12 @@ export default function Navbar() {
             <LanguageToggle />
             <a
               href="#contact"
-              className="btn-shine hidden whitespace-nowrap rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_25px_-6px_rgba(56,189,248,0.8)] transition-shadow hover:shadow-[0_0_35px_-4px_rgba(56,189,248,0.9)] xl:inline-flex"
+              className="hidden whitespace-nowrap rounded-lg bg-brand-600 hover:bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors xl:inline-flex"
             >
               {t.cta}
             </a>
             <button
-              className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-white/5 lg:hidden"
+              className="rounded-lg p-2 text-slate-700 transition-colors hover:bg-slate-50 lg:hidden"
               onClick={() => setIsOpen((v) => !v)}
               aria-label={isOpen ? t.close : t.open}
               aria-expanded={isOpen}
@@ -143,7 +139,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="mx-4 mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-ink-900/95 p-4 shadow-2xl backdrop-blur-xl lg:hidden"
+            className="mx-4 mt-2 flex flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg lg:hidden"
           >
             {t.links.map((link, i) => (
               <motion.a
@@ -153,7 +149,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}
                 className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                  active === link.href ? 'bg-white/[0.06] text-white' : 'text-slate-300 hover:bg-white/5'
+                  active === link.href ? 'bg-brand-50 text-brand-600' : 'text-slate-700 hover:bg-slate-50'
                 }`}
                 onClick={() => setIsOpen(false)}
               >
@@ -162,7 +158,7 @@ export default function Navbar() {
             ))}
             <a
               href="#contact"
-              className="mt-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-3 text-center text-base font-semibold text-white"
+              className="mt-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-5 py-3 text-center text-base font-semibold text-white"
               onClick={() => setIsOpen(false)}
             >
               {t.ctaMobile}

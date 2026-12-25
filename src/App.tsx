@@ -11,37 +11,38 @@ import CustomWebsites from './components/CustomWebsites';
 import Workflow from './components/Workflow';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { Background, CursorGlow, ScrollProgress } from './components/ui/Effects';
+import { ScrollProgress } from './components/ui/Effects';
 import SmoothScroll from './components/ui/SmoothScroll';
 import FloatingContact from './components/FloatingContact';
+import { SeasonProvider } from './season/SeasonContext';
 import { LanguageProvider } from './i18n/LanguageContext';
 
 export default function App() {
   return (
     <LanguageProvider>
+    <SeasonProvider>
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-ink-950 font-sans text-slate-300 antialiased selection:bg-cyan-400/30 selection:text-white">
+      <div className="relative min-h-screen overflow-x-clip bg-white font-sans text-slate-700 antialiased selection:bg-brand-100 selection:text-slate-900">
         <SmoothScroll />
-        <Background />
         <ScrollProgress />
-        <CursorGlow />
         <Navbar />
-        <main className="relative z-10">
+        <main className="relative">
           <Hero />
           <TechMarquee />
-          <About />
           <Services />
+          <Workflow />
           <Skills />
           <Benefits />
           <CustomWebsites />
           <Projects />
-          <Workflow />
+          <About />
           <Contact />
         </main>
         <Footer />
         <FloatingContact />
       </div>
     </MotionConfig>
+    </SeasonProvider>
     </LanguageProvider>
   );
 }

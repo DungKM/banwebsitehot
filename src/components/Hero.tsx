@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, CheckCircle2, Gauge, ShieldCheck, Smartphone } from 'lucide-react';
-import Starfield from './ui/Starfield';
-import CodeWindow from './ui/CodeWindow';
-import Magnetic from './ui/Magnetic';
-import Tilt from './ui/Tilt';
+import StorePreview from './ui/StorePreview';
+import { HeroDecor } from '../season/SeasonDecor';
+import { useSeason } from '../season/SeasonContext';
 import { useLang } from '../i18n/LanguageContext';
+import { tone } from './ui/tones';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const content = {
   vi: {
     badge: 'Sẵn sàng nhận dự án mới',
+    greeting: { default: '', noel: 'Giáng sinh an lành', tet: 'Chúc mừng năm mới' },
     lead: 'Biến ý tưởng thành',
     words: ['Website chuyên nghiệp', 'Cửa hàng online', 'Landing page', 'Hệ thống quản trị'],
     desc: 'Thiết kế & lập trình website trọn gói theo yêu cầu — từ website doanh nghiệp, cửa hàng online đến hệ thống quản trị. Hỗ trợ deploy, bàn giao đầy đủ source code và tài liệu.',
@@ -19,10 +20,10 @@ const content = {
     secondary: 'Xem kỹ năng',
     checks: ['Bàn giao Source Code', 'Hỗ trợ Deploy', 'Tài liệu & Báo cáo'],
     badges: ['Tối ưu tốc độ', 'Chuẩn responsive', 'Bảo mật'],
-    scroll: 'Cuộn xuống',
   },
   en: {
     badge: 'Available for new projects',
+    greeting: { default: '', noel: 'Merry Christmas', tet: 'Happy New Year' },
     lead: 'Turning ideas into',
     words: ['Professional websites', 'Online stores', 'Landing pages', 'Admin systems'],
     desc: 'End-to-end web design & development tailored to you — from business websites and online stores to admin systems. Deployment support, full source code and documentation included.',
@@ -30,19 +31,15 @@ const content = {
     secondary: 'View skills',
     checks: ['Full source code', 'Deployment support', 'Docs & reports'],
     badges: ['Speed optimized', 'Fully responsive', 'Secure'],
-    scroll: 'Scroll down',
   },
 };
 
-const badgeStyles = [
-  { icon: Gauge, className: '-left-6 top-10', delay: 0 },
-  { icon: Smartphone, className: '-right-4 top-1/2', delay: 1.2 },
-  { icon: ShieldCheck, className: 'left-8 -bottom-6', delay: 2.4 },
-];
+const badgeIcons = [Gauge, Smartphone, ShieldCheck];
 
 export default function Hero() {
   const { lang } = useLang();
   const t = content[lang];
+  const season = useSeason();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 160]);
@@ -57,11 +54,8 @@ export default function Hero() {
   const word = t.words[index % t.words.length];
 
   return (
-    <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-32">
-      <Starfield className="absolute inset-0 h-full w-full" />
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[480px] w-[480px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(6,182,212,0.14),transparent)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950" />
-
+    <section ref={ref} className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-brand-50 via-white to-accent-50 pb-20 pt-32 lg:pb-24 lg:pt-40">
+      <HeroDecor />
       <motion.div
         style={{ y, opacity }}
         className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8"
@@ -71,20 +65,22 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-4 py-1.5 text-sm font-medium text-cyan-200"
+            className="mb-8 flex flex-wrap items-center justify-center gap-2.5 text-sm font-medium lg:justify-start"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            {t.greeting[season] && (
+              <span className="rounded-full border border-brand-600 bg-brand-600 px-4 py-1.5 text-white">{t.greeting[season]}</span>
+            )}
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-brand-600">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              {t.badge}
             </span>
-            {t.badge}
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease }}
-            className="mb-6 text-[clamp(1.75rem,9cqw,4.5rem)] font-extrabold leading-[1.15] tracking-tight text-white"
+            className="mb-6 text-[clamp(1.75rem,9cqw,4.5rem)] font-extrabold leading-[1.15] tracking-tight text-slate-900"
           >
             {t.lead}
             <span className="relative mt-2 block h-[1.25em] overflow-hidden text-[min(1em,7cqw)]">
@@ -95,7 +91,7 @@ export default function Hero() {
                   animate={{ y: '0%', opacity: 1 }}
                   exit={{ y: '-100%', opacity: 0 }}
                   transition={{ duration: 0.55, ease }}
-                  className="text-shine absolute inset-x-0 whitespace-nowrap lg:text-left"
+                  className="text-brand-600 absolute inset-x-0 whitespace-nowrap lg:text-left"
                 >
                   {word}
                 </motion.span>
@@ -107,7 +103,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25, ease }}
-            className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-slate-400 md:text-xl lg:mx-0"
+            className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-slate-600 md:text-xl lg:mx-0"
           >
             {t.desc}
           </motion.p>
@@ -118,30 +114,30 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.35, ease }}
             className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
           >
-            <Magnetic className="w-full sm:w-auto">
+            <div className="w-full sm:w-auto">
               <a
                 href="#contact"
-                className="btn-shine group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 px-8 py-4 text-lg font-semibold text-white shadow-[0_0_40px_-10px_rgba(56,189,248,0.8)] transition-shadow hover:shadow-[0_0_60px_-8px_rgba(56,189,248,0.9)] sm:w-auto"
+                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-8 py-4 text-lg font-semibold text-white transition-colors sm:w-auto"
               >
                 {t.primary}
                 <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
               </a>
-            </Magnetic>
-            <Magnetic className="w-full sm:w-auto">
+            </div>
+            <div className="w-full sm:w-auto">
               <a
                 href="#skills"
-                className="flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-8 py-4 text-lg font-medium text-slate-200 transition-colors hover:border-cyan-400/40 hover:bg-white/[0.06] sm:w-auto"
+                className="flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-8 py-4 text-lg font-medium text-slate-800 transition-colors hover:border-brand-200 hover:bg-slate-50 sm:w-auto"
               >
                 {t.secondary}
               </a>
-            </Magnetic>
+            </div>
           </motion.div>
 
           <motion.div
             initial="hidden"
             animate="show"
             variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 0.6 } } }}
-            className="mt-12 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm font-medium text-slate-400 lg:justify-start"
+            className="mt-12 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm font-medium text-slate-600 lg:justify-start"
           >
             {t.checks.map((item, i) => (
               <motion.div
@@ -149,7 +145,7 @@ export default function Hero() {
                 variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
                 className="flex items-center gap-2"
               >
-                <CheckCircle2 size={18} className="text-emerald-400" />
+                <CheckCircle2 size={18} className="text-emerald-600" />
                 <span>{item}</span>
               </motion.div>
             ))}
@@ -162,43 +158,19 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.4, ease }}
           className="relative mx-auto w-full max-w-xl"
         >
-          <div className="absolute -inset-6 bg-[radial-gradient(closest-side,rgba(56,189,248,0.22),rgba(79,70,229,0.12)_55%,transparent)]" />
-          <Tilt max={6}>
-            <CodeWindow />
-          </Tilt>
-
-          {badgeStyles.map(({ icon: Icon, className, delay }, i) => (
-            <motion.div
-              key={i}
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay }}
-              className={`absolute hidden items-center gap-2 rounded-xl border border-white/10 bg-ink-800/90 px-3.5 py-2.5 text-xs font-semibold text-slate-200 shadow-xl sm:flex ${className}`}
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-300">
-                <Icon size={15} />
-              </span>
-              {t.badges[i]}
-            </motion.div>
-          ))}
+          <StorePreview />
+          <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600">
+            {badgeIcons.map((Icon, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <span className={`grid h-7 w-7 place-items-center rounded-lg ${tone(i + 1).soft}`}>
+                  <Icon size={16} />
+                </span>
+                {t.badges[i]}
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </motion.div>
-
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        aria-label={t.scroll}
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:block"
-      >
-        <span className="flex h-10 w-6 justify-center rounded-full border border-white/20 pt-2">
-          <motion.span
-            animate={{ y: [0, 12, 0], opacity: [1, 0.2, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-2 w-1 rounded-full bg-cyan-300"
-          />
-        </span>
-      </motion.a>
     </section>
   );
 }

@@ -1,8 +1,8 @@
 import { motion } from 'motion/react';
 import { MonitorSmartphone, Code2, HeartHandshake, PackageCheck, Clock, Rocket, ArrowRight } from 'lucide-react';
 import SpotlightCard from './ui/SpotlightCard';
-import Magnetic from './ui/Magnetic';
 import { useLang } from '../i18n/LanguageContext';
+import { tone } from './ui/tones';
 
 const icons = [MonitorSmartphone, Code2, HeartHandshake, PackageCheck, Clock, Rocket];
 
@@ -44,7 +44,7 @@ export default function Benefits() {
   const t = content[lang];
 
   return (
-    <section className="relative py-28">
+    <section className="relative py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-3">
           <div className="lg:sticky lg:top-32">
@@ -53,9 +53,8 @@ export default function Benefits() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease }}
-              className="mb-5 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-cyan-300/80"
+              className="mb-5 text-sm font-semibold text-brand-600"
             >
-              <span className="h-px w-8 bg-gradient-to-r from-transparent to-cyan-400" />
               {t.eyebrow}
             </motion.div>
             <motion.h2
@@ -63,17 +62,17 @@ export default function Benefits() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease }}
-              className="mb-6 text-3xl font-bold leading-tight text-white md:text-4xl"
+              className="mb-6 text-3xl font-bold leading-tight text-slate-900 md:text-4xl"
             >
               {t.title[0]}
-              <span className="text-shine">{t.title[1]}</span>
+              <span className="text-brand-600">{t.title[1]}</span>
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1, ease }}
-              className="mb-8 text-lg leading-relaxed text-slate-400"
+              className="mb-8 text-lg leading-relaxed text-slate-600"
             >
               {t.desc}
             </motion.p>
@@ -83,15 +82,15 @@ export default function Benefits() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2, ease }}
             >
-              <Magnetic className="inline-block">
+              <div className="inline-block">
                 <a
                   href="#contact"
-                  className="btn-shine group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-6 py-3 font-semibold text-white shadow-[0_0_30px_-8px_rgba(56,189,248,0.8)]"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-6 py-3 font-semibold text-white"
                 >
                   {t.cta}
                   <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                 </a>
-              </Magnetic>
+              </div>
             </motion.div>
           </div>
 
@@ -101,19 +100,17 @@ export default function Benefits() {
               return (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 30, rotateX: -15 }}
-                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                  whileHover={{ y: -6 }}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ duration: 0.6, delay: index * 0.08, ease }}
-                  style={{ transformPerspective: 800 }}
                 >
                   <SpotlightCard className="h-full p-6">
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-all duration-500 group-hover:scale-110 group-hover:bg-cyan-400/15 group-hover:shadow-[0_0_25px_-5px_rgba(34,211,238,0.7)]">
+                    <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl ${tone(index).soft}`}>
                       <Icon size={22} />
                     </div>
-                    <h3 className="mb-2 text-lg font-bold text-white">{benefit.title}</h3>
-                    <p className="text-sm leading-relaxed text-slate-400">{benefit.desc}</p>
+                    <h3 className="mb-2 text-lg font-bold text-slate-900">{benefit.title}</h3>
+                    <p className="text-sm leading-relaxed text-slate-600">{benefit.desc}</p>
                   </SpotlightCard>
                 </motion.div>
               );

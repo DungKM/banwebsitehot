@@ -4,7 +4,16 @@
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Tông xanh đen huyền bí */
+  /* Màu chính (nút, liên kết) và màu nền phụ; đổi theo mùa ở [data-season] bên dưới */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-400: #60a5fa;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-accent-50: #fff7ed;
+
+  /* Tông tối cũ, chỉ còn PageBuilder/SkillCursors (chưa dùng) tham chiếu */
   --color-ink-950: #03050c;
   --color-ink-900: #070b18;
   --color-ink-800: #0c1328;
@@ -38,110 +47,49 @@
   }
 }
 
+/* Noel: đỏ thẫm, nền phụ xanh lá nhạt */
+[data-season='noel'] {
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe4e6;
+  --color-brand-200: #fecdd3;
+  --color-brand-400: #fb7185;
+  --color-brand-600: #be123c;
+  --color-brand-700: #9f1239;
+  --color-accent-50: #dcfce7;
+}
+
+/* Tết: đỏ tươi, nền phụ vàng nhạt */
+[data-season='tet'] {
+  --color-brand-50: #fef2f2;
+  --color-brand-100: #fee2e2;
+  --color-brand-200: #fecaca;
+  --color-brand-400: #f87171;
+  --color-brand-600: #dc2626;
+  --color-brand-700: #b91c1c;
+  --color-accent-50: #fef9c3;
+}
+
+/* Tuyết / cánh hoa rơi trong phần đầu trang */
+.season-fall {
+  animation: season-fall linear infinite;
+}
+@keyframes season-fall {
+  0% { transform: translate3d(0, -6%, 0); opacity: 0; }
+  10%, 85% { opacity: 0.8; }
+  50% { transform: translate3d(18px, 47%, 0); }
+  100% { transform: translate3d(-6px, 100%, 0); opacity: 0; }
+}
+
 html {
   /* Cuộn mượt do Lenis đảm nhiệm, không dùng scroll-behavior: smooth để tránh xung đột */
-  scroll-padding-top: 90px;
-  background: var(--color-ink-950);
-  color-scheme: dark;
+  scroll-padding-top: 72px;
+  background: #ffffff;
+  color-scheme: light;
 }
 
 body {
-  background: var(--color-ink-950);
+  background: #ffffff;
 }
-
-/* Thanh cuộn */
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--color-ink-950); }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0891b2, #4f46e5);
-  border-radius: 999px;
-  border: 2px solid var(--color-ink-950);
-}
-
-/* Chữ gradient chuyển động */
-.text-shine {
-  background: linear-gradient(90deg, #67e8f9, #818cf8, #38bdf8, #a5b4fc, #67e8f9);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: var(--animate-shine);
-}
-
-/* Lưới nền mờ */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
-}
-
-/* Hạt nhiễu */
-.bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.035;
-}
-
-/* Ánh sáng theo chuột trên card */
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    420px circle at var(--x, 50%) var(--y, 50%),
-    rgba(56, 189, 248, 0.13),
-    transparent 45%
-  );
-}
-.spotlight:hover::before { opacity: 1; }
-
-/* Viền phát sáng xoay vòng */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--angle),
-    transparent 0%,
-    transparent 55%,
-    #22d3ee 70%,
-    #6366f1 82%,
-    transparent 95%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: rotate-angle 6s linear infinite;
-  pointer-events: none;
-}
-@keyframes rotate-angle {
-  to { --angle: 360deg; }
-}
-
-/* Vệt sáng lướt qua nút */
-.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  transform: translateX(-120%) skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  transition: transform 0.8s ease;
-}
-.btn-shine:hover::after { transform: translateX(120%) skewX(-20deg); }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
