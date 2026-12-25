@@ -11,13 +11,13 @@ const labels = {
 const buttons = [
   {
     href: contact.zaloUrl,
-    Icon: ZaloIcon,
-    bg: 'bg-[#0068FF]',
+    icon: <ZaloIcon className="h-full w-full" />,
+    shape: 'rounded-[37%]',
   },
   {
     href: contact.telegramUrl,
-    Icon: TelegramIcon,
-    bg: 'bg-[#229ED9]',
+    icon: <TelegramIcon size={26} className="-ml-0.5" />,
+    shape: 'rounded-full bg-[#229ED9]',
   },
 ];
 
@@ -26,7 +26,7 @@ export default function FloatingContact() {
   const { lang } = useLang();
   return (
     <div data-build-group className="fixed bottom-5 right-4 z-40 flex flex-col gap-3.5 sm:bottom-7 sm:right-6">
-      {buttons.map(({ href, Icon, bg }, i) => {
+      {buttons.map(({ href, icon, shape }, i) => {
         const label = labels[lang][i];
         return (
         <motion.a
@@ -43,9 +43,9 @@ export default function FloatingContact() {
           className="group relative flex h-13 w-13 items-center justify-center sm:h-14 sm:w-14"
         >
           <span
-            className={`relative flex h-full w-full items-center justify-center rounded-full text-white shadow-md ${bg}`}
+            className={`relative flex h-full w-full items-center justify-center text-white shadow-md ${shape}`}
           >
-            <Icon size={i === 0 ? 34 : 26} className={i === 0 ? '' : '-ml-0.5'} />
+            {icon}
           </span>
 
           {/* Nhãn hiện ra khi rê chuột */}

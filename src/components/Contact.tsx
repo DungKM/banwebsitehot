@@ -61,7 +61,7 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 hover:bg-brand-700 px-8 py-4 text-lg font-bold text-white sm:w-auto"
                   >
-                    <ZaloIcon size={28} className="text-white" />
+                    <ZaloIcon className="h-9 w-9 ring-2 ring-white" />
                     {t.zalo}
                   </a>
                 </div>
